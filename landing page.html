@@ -1,0 +1,63 @@
+containerDiv.style.left = '0';
+            containerDiv.style.width = '100%';
+            containerDiv.style.height = '100%';
+            containerDiv.style.pointerEvents = 'none';
+            containerDiv.style.zIndex = '1';
+            containerDiv.className = 'snow-container';
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.style.position = 'absolute';
+                snowflake.style.background = 'white';
+                snowflake.style.borderRadius = '50%';
+                snowflake.style.opacity = '0.4';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                const size = Math.random() * 4 + 2 + 'px';
+                snowflake.style.width = size;
+                snowflake.style.height = size;
+                snowflake.style.animation = fall ${Math.random() * 5 + 5}s linear infinite;
+                snowflake.style.animationDelay = Math.random() * 5 + 's';
+                containerDiv.appendChild(snowflake);
+            }
+            document.body.appendChild(containerDiv);
+        }
+
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = @keyframes fall { to { transform: translateY(100vh); } };
+        document.head.appendChild(styleSheet);
+
+        // Timer
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+                display.textContent = "00:" + minutes + ":" + seconds;
+                if (--timer < 0) { timer = duration; }
+            }, 1000);
+        }
+
+        // Galeria
+        function changeImg(thumb, src) {
+            document.querySelectorAll('.thumb-item').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+            const mainImg = document.getElementById('img-main');
+            mainImg.style.opacity = 0.5;
+            setTimeout(() => {
+                mainImg.src = src;
+                mainImg.style.opacity = 1;
+            }, 150);
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            createSnow();
+            const fifteenMinutes = 60 * 15;
+            const display = document.querySelector('#countdown');
+            startTimer(fifteenMinutes, display);
+        });
+    </script>
+</body>
+</html>

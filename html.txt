@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tupperwars® | Liquidação de Natal</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#c40000;
+--accent:#ffcc00;
+--bg:#f2f2f2;
+--white:#fff;
+--text:#222;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Roboto,sans-serif;background:var(--bg);color:var(--text)}
+.main-wrapper{max-width:1200px;margin:auto;padding:20px}
+header{text-align:center;background:#fff;padding:30px;border-bottom:1px solid #eee}
+header h1{color:var(--primary);font-weight:900}
+.timer-strip{background:#8a0000;color:#fff;text-align:center;padding:10px;font-weight:bold}
+.product-container{background:#fff;display:grid;grid-template-columns:420px 1fr;gap:30px;padding:40px;margin:30px auto}
+.main-image-box{height:420px;border:1px solid #ddd}
+.main-image-box img{width:100%;height:100%;object-fit:contain}
+.thumbs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.thumbs-grid img{width:100%;cursor:pointer;border:1px solid #ccc}
+.price-block{border:2px solid #ffe58f;padding:20px;margin:20px 0}
+.amount{font-family:Oswald;font-size:56px;color:var(--primary)}
+.btn-buy{background:linear-gradient(to right,#f57224,#f83600);color:#fff;padding:16px;border:none;font-size:18px;font-weight:bold;width:100%;cursor:pointer}
+footer{background:#333;color:#ccc;padding:30px;text-align:center}
+@media(max-width:900px){.product-container{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Tupperwars® Premium Store</h1>
+<p>Liquidação Especial de Natal</p>
+</header>
+
+<div class="timer-strip">
+OFERTA TERMINA EM <span id="countdown">00:15:00</span>
+</div>
+
+<main class="main-wrapper">
+
+<div class="product-container">
+
+<div>
+<div class="main-image-box">
+<img id="img-main" src="1000005527.jpg">
+</div>
+<div class="thumbs-grid">
+<img onclick="changeImg('1000005527.jpg')" src="1000005527.jpg">
+<img onclick="changeImg('1000005526.jpg')" src="1000005526.jpg">
+<img onclick="changeImg('1000005524.jpg')" src="1000005524.jpg">
+<img onclick="changeImg('1000005523.jpg')" src="1000005523.jpg">
+<img onclick="changeImg('1000005522.jpg')" src="1000005522.jpg">
+</div>
+</div>
+
+<div>
+<h2>Conjunto Hermético Tupperwars® – 28 Peças</h2>
+
+<div class="price-block">
+<div>De <del>R$ 189,90</del></div>
+<div class="amount">R$ 89,99</div>
+<div>ou 12x de R$ 9,00</div>
+</div>
+
+<button class="btn-buy" onclick="window.location.href='LINK_DO_SEU_CHECKOUT_AQUI'">
+COMPRAR AGORA
+</button>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+© 2025 Tupperwars® – Todos os direitos reservados
+</footer>
+
+<script>
+function changeImg(src){
+document.getElementById('img-main').src=src;
+}
+let t=900;
+setInterval(()=>{
+let m=String(Math.floor(t/60)).padStart(2,'0');
+let s=String(t%60).padStart(2,'0');
+document.getElementById('countdown').innerText=00:${m}:${s};
+t--;
+if(t<0)t=900;
+},1000);
+</script>
+
+</body>
+</html>
